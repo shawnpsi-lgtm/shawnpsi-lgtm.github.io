@@ -79,7 +79,9 @@ The effects work as on the unit:
   and SPACE sit after the channel fader, so they keep ringing when it closes, and keep ringing after the effect is
   turned off; picking the same effect again carries on with the tail.
 
-On a phone (portrait) the bars are replaced by one panel that drives the deck tapped on the screen. Between BEAT FX
+On a phone (portrait) the bars are replaced by one panel that drives the deck tapped on the screen. Turned sideways
+(landscape, a touch screen under 500px tall), the same panel sits beside the screen: BROWSE / BPM / SYNC above it and
+CUE / NUDGE / PLAY under it on the left, COLOR FX, BEAT FX, PADS / VOL and FILTER down the right. Between BEAT FX
 and FILTER, **PADS / VOL** swaps between (VOL until PADS is picked; the choice is remembered):
 
 - **PADS**: the deck's eight pads. A, B, E and F are HOT CUE pads, read from the track's rekordbox analysis (the

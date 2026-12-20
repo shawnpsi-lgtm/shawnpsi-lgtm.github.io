@@ -1,4 +1,4 @@
-// The phone panel (portrait): one set of controls, in the screen's own style, that drives the focused deck (picked
+// The phone panel (portrait, or side by side with the screen when the phone is sideways): one set of controls, in the screen's own style, that drives the focused deck (picked
 // by tapping it on the screen). No EQ, faders or crossfader: the FILTER X-PAD (the channel's own FILTER) brings a
 // deck in or takes it out, and the COLOR FX X-PAD is the channel's COLOR knob. On both, a tap or sweep springs back
 // to centre on release and a double-tap parks it there (not for NOISE: it always springs back). Beat FX goes to the deck you switch it on from. Between BEAT FX
@@ -78,7 +78,7 @@ export class Phone {
    * row twice) zooms the page. Swallow the second touchend and click the target ourselves instead.
    */
   noDoubleTapZoom() {
-    const phone = matchMedia('(max-width: 600px) and (orientation: portrait)');
+    const phone = matchMedia('(max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)');
     let last = 0;
     document.addEventListener('touchend', (ev) => {
       const quick = ev.timeStamp - last < DOUBLE_TAP;

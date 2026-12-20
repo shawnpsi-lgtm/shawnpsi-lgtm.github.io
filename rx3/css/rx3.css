@@ -769,11 +769,12 @@ rx-select.open .rxs-btn .tri { transform: rotate(180deg); }
 .tri.d { border-width: .6em .4em 0; border-top-color: currentColor; }
 .pause { display: inline-block; width: .55em; height: .8em; border: solid currentColor; border-width: 0 .2em; margin-left: .35em; vertical-align: middle; }
 
-/* ---------- phone (portrait): the RX3 screen on top, a panel in the screen's own style below ---------- */
+/* ---------- phone: the RX3 screen and a panel in the screen's own style. Portrait stacks them; sideways
+   (landscape, at the end of the file) puts them side by side ---------- */
 
 .phone, #ph-nav { display: none; }
 
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
   html, body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
   #app {
     grid-template: "nav" auto "screen" auto "phone" 1fr / minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden;
@@ -967,7 +968,7 @@ rx-select.open .rxs-btn .tri { transform: rotate(180deg); }
 /* short phones, Safari with its bars showing, or a home-screen app once the notch and home bar are taken out:
    everything a little tighter, so PADS / VOL fits with the rest. Measured inside the safe areas (#app's content box),
    since the full-size panel needs ~840px there */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
 @container app (max-height: 840px) {
   .phone { gap: 5px; padding: 6px 8px; }
   #ph-nav { padding-top: 6px; }
@@ -983,4 +984,69 @@ rx-select.open .rxs-btn .tri { transform: rotate(180deg); }
   #app .ph-fader small { font-size: 15px; line-height: 15px; }
   .ph-track { --cap: 16px; margin-top: 1px; }
 }
+}
+
+/* ---------- phone, sideways: screen on the left with BROWSE / BPM / SYNC above it and CUE / NUDGE / PLAY under the
+   left thumb; COLOR FX, BEAT FX, PADS / VOL and FILTER down the right, under the right thumb. The screen column is
+   as wide as the height left between the top and bottom rows allows (16:10), capped at 60% of the width ---------- */
+
+@media (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  body { container-type: size; } /* so #app's columns can be sized from the viewport (cqw / cqh) */
+  #app {
+    --row: 56px; --gap: 6px; --pad: 6px;
+    /* the screen column: 16:10 in the height between the top and bottom rows, at most 60% of the width, and always
+       leaving the controls 330px (small phones, like the iPhone SE) */
+    --lw: min(60cqw, 100cqw - env(safe-area-inset-left) - env(safe-area-inset-right) - 26px - 330px,
+      (100cqh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2 * var(--pad) - 2 * var(--row) - 2 * var(--gap)) * 1.6);
+    grid-template:
+      "nav    color"  var(--row)
+      "screen fx"     auto
+      "screen swap"   minmax(0, 1fr)
+      "trans  filter" var(--row)
+      / var(--lw) minmax(0, 1fr);
+    gap: var(--gap) 10px;
+    padding: calc(env(safe-area-inset-top) + var(--pad)) calc(env(safe-area-inset-right) + 8px)
+      calc(env(safe-area-inset-bottom) + var(--pad)) calc(env(safe-area-inset-left) + 8px);
+  }
+  .phone { display: contents; } /* its sections go straight into #app's grid */
+  .phone small, #ph-nav small { font-size: 10px; }
+
+  /* left: nav, screen, transport */
+  #ph-nav { grid-area: nav; padding: 0; gap: 4px; }
+  #ph-nav .ph-btn { height: auto; padding: 0 8px; font-size: 13px; }
+  .ph-bpm b { font-size: 22px; }
+  #screen-wrap { grid-area: screen; align-self: center; width: 100%; }
+  .ph-transport { grid-area: trans; align-items: stretch; }
+  .ph-transport .ph-cue, .ph-transport .ph-play { flex: 0 0 84px; height: auto; font-size: 20px; }
+  .ph-nudge { display: flex; flex-direction: column; }
+  .ph-nudge div { flex: 1; margin-top: 2px; }
+  .ph-nudge .ph-btn { height: auto; }
+
+  /* right: COLOR FX, BEAT FX, PADS / VOL, FILTER */
+  .phone > .ph-pad:first-child { grid-area: color; }
+  .phone > .ph-pad:has(.filter) { grid-area: filter; margin-top: 0; }
+  .ph-pad { min-height: 0; }
+  .ph-pad .ph-head { height: 22px; flex: none; }
+  .ph-pad .ph-xpad { flex: 1; height: auto; }
+  .ph-colors button { font-size: 14px; letter-spacing: 0; }
+  .ph-fx { grid-area: fx; }
+  .ph-fx .ph-col { gap: 5px; }
+  .ph-fx .ph-head { height: 26px; }
+  .ph-select .rxs-btn { font-size: 17px; }
+  .ph-beat .ph-btn { height: 32px; }
+  .ph-bands .ph-btn { height: 28px; font-size: 14px; }
+  .ph-level { flex-basis: 76px; }
+  #ph-level b { font-size: 26px; }
+  .ph-on { flex-basis: 72px; font-size: 18px; }
+  .ph-swap { grid-area: swap; min-height: 0; max-height: none; }
+  .ph-tabs { flex-basis: 46px; }
+  .ph-tabs button { font-size: 14px; }
+  .ph-cues { gap: 5px; }
+  .ph-cue-pad b { top: 1px; font-size: 17px; }
+  .ph-cue-pad small { font-size: 9px; }
+  /* small phones: tighter nav and Color FX names, so DECK / BPM and DUB ECHO fit */
+  @media (max-width: 700px) {
+    #ph-nav .ph-btn { padding: 0 6px; font-size: 12px; }
+    .ph-colors button { font-size: 12px; }
+  }
 }
